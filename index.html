@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0c15">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Growth OS">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KICA8cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMTYxNDIwIi8+CiAgPHBhdGggZD0iTTQwIDEzMiBMODAgOTIgTDEwOCAxMTYgTDE1MiA2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTU2YmZmIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTI0IDYwIEgxNTIgVjg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNTZiZmYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj4KICA8cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMTYxNDIwIi8+CiAgPHBhdGggZD0iTTQwIDEzMiBMODAgOTIgTDEwOCAxMTYgTDE1MiA2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYTU2YmZmIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTI0IDYwIEgxNTIgVjg4IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNTZiZmYiIHN0cm9rZS13aWR0aD0iMTYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4=">
+<link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIkdyb3d0aCBPUyIsCiAgInNob3J0X25hbWUiOiAiR3Jvd3RoIE9TIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwYzBjMTUiLAogICJ0aGVtZV9jb2xvciI6ICIjMGMwYzE1IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBpYUhSMGNEb3ZMM2QzZHk1M015NXZjbWN2TWpBd01DOXpkbWNpSUhacFpYZENiM2c5SWpBZ01DQXhPVElnTVRreUlqNEtJQ0E4Y21WamRDQjNhV1IwYUQwaU1Ua3lJaUJvWldsbmFIUTlJakU1TWlJZ2NuZzlJalF3SWlCbWFXeHNQU0lqTVRZeE5ESXdJaTgrQ2lBZ1BIQmhkR2dnWkQwaVRUUXdJREV6TWlCTU9EQWdPVElnVERFd09DQXhNVFlnVERFMU1pQTJNQ0lnWm1sc2JEMGlibTl1WlNJZ2MzUnliMnRsUFNJallUVTJZbVptSWlCemRISnZhMlV0ZDJsa2RHZzlJakUySWlCemRISnZhMlV0YkdsdVpXTmhjRDBpY205MWJtUWlJSE4wY205clpTMXNhVzVsYW05cGJqMGljbTkxYm1RaUx6NEtJQ0E4Y0dGMGFDQmtQU0pOTVRJMElEWXdJRWd4TlRJZ1ZqZzRJaUJtYVd4c1BTSnViMjVsSWlCemRISnZhMlU5SWlOaE5UWmlabVlpSUhOMGNtOXJaUzEzYVdSMGFEMGlNVFlpSUhOMGNtOXJaUzFzYVc1bFkyRndQU0p5YjNWdVpDSWdjM1J5YjJ0bExXeHBibVZxYjJsdVBTSnliM1Z1WkNJdlBnbzhMM04yWno0PSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIDUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwKICAgICAgInB1cnBvc2UiOiAiYW55IG1hc2thYmxlIgogICAgfQogIF0KfQ==">
+<title>Growth OS v13</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#0c0c15;color:#f5f1ff;font:14px system-ui,sans-serif;color-scheme:dark}
+body{background:radial-gradient(ellipse at top right,#291b42,transparent 55%),#0c0c15}
+button,select,input{font:inherit;color:inherit;border:1px solid #403653;background:#211c30;border-radius:9px;padding:8px}
+button{cursor:pointer}
+button:active{background:#6541a4}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.active,.primary{background:#7041bd;color:#fff;border-color:#8a5cd6}
+button.warn{background:#4d3816;border-color:#b88428;color:#ffe6ad}
+button.danger{background:#4a1d28;border-color:#8c3246;color:#ffd0da}
+button.ghost{background:#1b1728;border-color:#4a3f63;color:#dfd4f5}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b48aff}
+#app{height:100vh;height:100dvh;width:100%;max-width:960px;margin:0 auto;padding:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;overflow:hidden}
+header{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none}
+h1{font-size:24px;line-height:1.1;margin:0;letter-spacing:-.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h2{font-size:15px;line-height:1.15;margin:0;color:#f5efff}
+small,.muted{color:#b8afc9;font-size:11px}
+.timer-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:99px;background:#3a225f;border:1px solid #9d68ff;color:#f1e6ff;font-size:11px;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+.timer-badge.paused{background:#3b2d14;border-color:#c99636;color:#ffe6ad}
+.timer-badge .dot{width:6px;height:6px;border-radius:50%;background:#ff6b8b;animation:pulse 1.2s infinite}
+.timer-badge.paused .dot{background:#f4b64e;animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;flex:none;background:#161420;border:1px solid #342b45;border-radius:12px;padding:3px}
+nav button{padding:5px 1px;border:0;background:transparent;font-size:11px;min-width:0;white-space:nowrap}
+nav button.active{background:#59349b}
+nav i{display:block;font-style:normal;font-size:17px;line-height:1.1}
+.view{display:none;min-height:0;flex:1}
+.view:not(.active){display:none!important}
+.view.active{display:block}
+#overview.active{display:grid;grid-template-rows:auto minmax(195px,3.2fr) minmax(105px,1.35fr) auto auto;gap:6px;min-height:0;overflow:auto;align-content:stretch}
+.view.active.detail{display:flex;flex-direction:column;gap:10px;overflow:auto;padding:10px;min-height:0}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.metric,.panel{border:1px solid #383147;background:linear-gradient(145deg,#1b1928,#12121c);border-radius:12px;min-width:0}
+.metric{padding:6px 3px;text-align:center;overflow:hidden;border-bottom:2px solid var(--c)}
+.metric b{display:block;font-size:clamp(13px,3.5vw,21px);white-space:nowrap;line-height:1.2}
+.metric small{font-size:9px;display:block;line-height:1.1}
+.panel{padding:8px;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:4px}
+.study-panel{overflow:visible;flex:none}
+.today-panel{overflow:visible;flex:none}
+#todaySummary{font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:1px}
+.goals-panel{overflow:visible;flex:none}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-height:0}
+.pair .panel{padding:6px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:4px;flex:none}
+.head select{padding:2px 6px;font-size:12px}
+.head-controls{display:flex;align-items:center;gap:4px}
+.seg{display:inline-flex;border:1px solid #403653;border-radius:8px;overflow:hidden;background:#1a1626}
+.seg button{border:0;border-radius:0;padding:2px 7px;font-size:11px;background:transparent;color:#c5bbd6}
+.seg button.active{background:#7041bd;color:#fff}
+.chart-kpi{font-size:10px;color:#c5bbd6;white-space:nowrap}
+.visual{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;overflow:hidden}
+.visual svg{width:100%;height:100%;max-width:100%;max-height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;font-size:10px;color:#c5bbd6;flex:none}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:middle}
+.heat{display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr));gap:3px;align-items:center;width:100%;max-width:340px}
+.heat span{font-size:9px;text-align:center;color:#c8bfd9}
+.cell{width:100%;aspect-ratio:1;border-radius:3px;border:1px solid #49395e;min-width:0}
+.streak-bar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%;max-width:280px;align-items:center}
+.streak-day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:#c8bfd9}
+.streak-dot{width:100%;max-width:26px;aspect-ratio:1;border-radius:50%;border:1px solid #49395e;display:grid;place-items:center;font-size:8px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.streak-dot.today{outline:2px solid #f1d8ff;outline-offset:1px}
+.streak-dot.active{background:linear-gradient(135deg,#a56bff,#7041bd);border-color:#c597ff}
+.streak-dot.empty{background:#231c31;color:#8e84a3}
+.streak-dot.future{background:#15131d;border-color:#2c253a;color:#5a526a}
+.streak-meta{font-size:10px;color:#b8afc9;text-align:center}
+.timer{display:flex;align-items:center;gap:10px;flex:none;min-height:86px;padding-top:4px}
+.clock{width:78px;height:78px;flex:none;position:relative;display:grid;place-items:center}
+.clock svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.clock b{position:relative;z-index:1;font-size:16px;font-variant-numeric:tabular-nums}
+.controls{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.controls select{width:100%;padding:6px;font-size:13px}
+.buttons{display:flex;gap:5px}
+.buttons button{flex:1;padding:6px 4px;font-size:12px;white-space:nowrap}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;align-items:start;flex:none;padding-top:2px}
+.goal{text-align:center;font-size:10px;line-height:1.25;word-break:break-word}
+.ring{width:clamp(28px,7vw,42px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 auto 3px}
+.ring b{background:#171520;border-radius:50%;width:77%;height:77%;display:grid;place-items:center;font-size:9px}
+.detail h2{font-size:20px}
+.detail .panel{padding:12px;overflow:visible}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{padding:5px 10px;font-size:12px}
+.task{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #302a3e}
+.task input[type="checkbox"]{width:19px;height:19px;accent-color:#a16aff;flex:none}
+.task span{flex:1;min-width:0;word-break:break-word}
+.task.done span{text-decoration:line-through;color:#a69db5}
+.task .actions{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;flex:none}
+.task .actions button{padding:4px 8px;font-size:12px}
+.stat{padding:10px;background:#211c30;border-radius:8px;margin:2px 0;font-size:13px}
+.toggle-row{display:flex;align-items:center;gap:8px;padding:8px 0}
+.toggle-row input[type="checkbox"]{width:18px;height:18px;accent-color:#a16aff}
+dialog{background:#1b1928;color:#f5f1ff;border:1px solid #554270;border-radius:16px;width:min(94vw,420px);max-height:85dvh;overflow:auto;padding:16px}
+dialog::backdrop{background:#000a}
+dialog label{display:block;margin:10px 0}
+dialog input,dialog select{display:block;width:100%;margin-top:4px}
+.row{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.hidden{display:none!important}
+@media(max-height:650px){
+  #app{gap:4px;padding:5px}
+  h1{font-size:19px}
+  h2{font-size:13px}
+  .panel{padding:6px;gap:3px}
+  #overview.active{gap:4px}
+  .pair{gap:4px}
+  .metric{padding:3px 1px}
+  .legend{font-size:8px}
+  .heat{gap:2px}
+  .heat span{font-size:8px}
+  nav button{padding:3px 1px}
+  .ring{width:26px}
+  .goal{font-size:9px}
+}
+@media(max-height:520px){
+  #overview.active{gap:3px}
+  .panel{padding:4px}
+  .goal{font-size:8px}
+  .ring{width:22px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1 id="title">↗ Growth OS 👋</h1>
+    <div class="row">
+      <button id="timerBadge" class="timer-badge hidden" title="Mở đồng hồ học tập"><span class="dot"></span><span id="badgeTime">00:00</span></button>
+      <button id="addTop" class="primary">＋ Task</button>
+      <small id="date"></small>
+    </div>
+  </header>
+
+  <nav id="nav"></nav>
+
+  <main id="overview" class="view active">
+    <div id="metrics" class="metrics"></div>
+    <section class="panel">
+      <div class="head">
+        <div class="head-controls">
+          <h2>▥ Your Progress</h2>
+          <span id="chartKpi" class="chart-kpi"></span>
+        </div>
+        <div class="head-controls">
+          <div class="seg" id="chartMode">
+            <button type="button" data-mode="stacked" class="active">Cột</button>
+            <button type="button" data-mode="area">Mượt</button>
+          </div>
+          <select id="period">
+            <option value="7">7D</option>
+            <option value="14">14D</option>
+            <option value="30">1M</option>
+          </select>
+        </div>
+      </div>
+      <div id="chart" class="visual"></div>
+      <div id="legend" class="legend"></div>
+    </section>
+    <div class="pair">
+      <section class="panel">
+        <h2>◈ Mini Streak 7D</h2>
+        <div id="streakBar" class="visual"></div>
+        <small id="streakMeta" class="streak-meta">7 ngày gần nhất</small>
+      </section>
+      <section class="panel">
+        <h2>▦ Activity Heatmap</h2>
+        <div id="heat" class="visual"></div>
+        <small>4 tuần · đậm = nhiều việc</small>
+      </section>
+    </div>
+    <section class="panel today-panel">
+      <div class="head">
+        <h2>☑ Today's Tasks <small id="count"></small></h2>
+        <button id="tasksOpen" style="padding:3px 8px;font-size:12px">Mở danh sách ›</button>
+      </div>
+      <div id="todaySummary" class="muted"></div>
+    </section>
+    <section class="panel goals-panel">
+      <h2>◎ Goals Progress</h2>
+      <div id="goals" class="goals"></div>
+    </section>
+  </main>
+
+  <main id="plan" class="view detail">
+    <h2>My Task</h2>
+    <section class="panel study-panel">
+      <h2>◷ Study Time</h2>
+      <div class="timer">
+        <div class="clock">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="43" fill="none" stroke="#362b4b" stroke-width="6"/>
+            <circle id="arc" cx="50" cy="50" r="43" fill="none" stroke="#b27aff" stroke-width="6" stroke-dasharray="270.18" transform="rotate(-90 50 50)"/>
+          </svg>
+          <b id="clock">00:00</b>
+        </div>
+        <div class="controls">
+          <select id="taskSelect" aria-label="Chọn nhiệm vụ"></select>
+          <div class="buttons">
+            <button id="start" class="primary">▶ Start</button>
+            <button id="pause" class="warn">❚❚ Pause</button>
+            <button id="stop">■ Stop</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="row" style="flex-wrap:wrap">
+      <button id="addPlan" class="primary">＋ Thêm nhiệm vụ</button>
+      <div class="filters" id="filters">
+        <button data-filter="all" class="active">Tất cả</button>
+        <button data-filter="today">Hôm nay</button>
+        <button data-filter="open">Chưa xong</button>
+      </div>
+    </div>
+    <div id="tasks"></div>
+  </main>
+
+  <main id="analytics" class="view detail">
+    <h2>Analytics</h2>
+    <div id="stats"></div>
+    <h2>Lịch sử hoạt động</h2>
+    <div id="logs"></div>
+  </main>
+
+  <main id="goalview" class="view detail">
+    <h2>Goals</h2>
+    <p class="muted">Mục tiêu tính theo % giờ học so với thời gian dự kiến của các task trong từng lĩnh vực (tối thiểu 1h).</p>
+    <div id="goalEdit"></div>
+  </main>
+
+  <main id="settings" class="view detail">
+    <h2>Settings</h2>
+    <label>Tên hiển thị <input id="name" placeholder="Nhập tên của bạn"></label>
+    <label class="toggle-row">
+      <input id="autoSeedDaily" type="checkbox">
+      <span>Tự động tạo 4 task mặc định cho ngày mới (nếu hôm nay chưa có task)</span>
+    </label>
+    <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
+      <button id="saveName" class="primary">Lưu cài đặt</button>
+      <button id="ensureToday">Tạo task mặc định hôm nay</button>
+      <button id="backup">Xuất bản sao lưu JSON</button>
+      <button id="import">Nhập bản sao lưu</button>
+      <button id="resetData" class="danger">Đặt lại dữ liệu</button>
+    </div>
+    <input id="file" type="file" accept=".json,application/json" class="hidden">
+    <p class="muted" id="storageMeta"></p>
+    <p class="muted">Dữ liệu lưu trong trình duyệt (localStorage). Hãy sao lưu trước khi đổi file hoặc xóa dữ liệu trình duyệt.</p>
+    <p class="muted">Cài như app: Mở file bằng Chrome/Safari trên điện thoại → chọn menu trình duyệt → <b>Thêm vào màn hình chính</b>.</p>
+  </main>
+</div>
+
+<dialog id="modal">
+  <form id="form">
+    <h2 id="modalTitle">Thêm nhiệm vụ</h2>
+    <label>Tên<input id="taskName" required maxlength="100"></label>
+    <label>Lĩnh vực<select id="cat"></select></label>
+    <label>Ngày<input id="taskDate" type="date" required></label>
+    <label>Phút dự kiến<input id="minutes" type="number" min="1" max="1440" value="30" required></label>
+    <div class="row" style="margin-top:12px">
+      <button type="button" id="cancel">Hủy</button>
+      <button class="primary">Lưu</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const cats = ['Embedded', 'Tiếng Anh giao tiếp', 'Giao tiếp', 'Brain & Body'];
+const colors = ['#588bff', '#a56bff', '#f4b64e', '#45cda7'];
+
+const SCHEMA_VERSION = 6;
+const STORAGE_KEY = 'growthOS6';
+const LEGACY_STORAGE_KEY = 'growthOS5';
+const TIMER_KEY = 'growthOS6_timer';
+const LEGACY_TIMER_KEY = 'growthOS5_timer';
+
+const day = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const now = () => day(new Date());
+const shift = (date, n) => {
+  const d = new Date(date + 'T12:00:00');
+  d.setDate(d.getDate() + n);
+  return day(d);
+};
+const esc = x => String(x).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => Number(d.slice(-2)) + '/' + Number(d.slice(5, 7));
+
+const defaultTaskSpecs = [
+  ['Embedded · học khi rảnh ở công ty', 0, 90],
+  ['Tiếng Anh giao tiếp', 1, 150],
+  ['Luyện giao tiếp', 2, 30],
+  ['Brain & Body Upgrade', 3, 30]
+];
+
+const makeDefaultTasksForDate = (dateStr, suffix = '') =>
+  defaultTaskSpecs.map((x, i) => ({
+    id: `seed_${dateStr}_${i}${suffix}`,
+    title: x[0],
+    cat: x[1],
+    min: x[2],
+    actual: 0,
+    date: dateStr,
+    done: false,
+    completed: null
+  }));
+
+const seed = () => ({
+  version: SCHEMA_VERSION,
+  name: '',
+  autoSeedDaily: true,
+  goals: [40, 60, 30, 30],
+  tasks: makeDefaultTasksForDate(now()),
+  sessions: [],
+  log: []
+});
+
+function migrateState(raw) {
+  const base = seed();
+  if (!raw || typeof raw !== 'object') return base;
+  const ver = Number(raw.version) || 5;
+  const goals = Array.isArray(raw.goals) && raw.goals.length === 4
+    ? raw.goals.map((v, i) => Math.max(1, Math.min(10000, Number(v) || base.goals[i])))
+    : base.goals;
+
+  const tasks = Array.isArray(raw.tasks)
+    ? raw.tasks.map((t, i) => ({
+        id: String(t?.id || `migrated_${i}_${Date.now().toString(36)}`),
+        title: String(t?.title || 'Nhiệm vụ').slice(0, 100),
+        cat: [0, 1, 2, 3].includes(Number(t?.cat)) ? Number(t.cat) : 0,
+        min: Math.max(1, Math.min(1440, Number(t?.min) || 30)),
+        actual: Math.max(0, Number(t?.actual) || 0),
+        date: typeof t?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t.date) ? t.date : now(),
+        done: Boolean(t?.done),
+        completed: t?.done ? (typeof t?.completed === 'string' ? t.completed : now()) : null
+      }))
+    : base.tasks;
+
+  const sessions = Array.isArray(raw.sessions)
+    ? raw.sessions
+        .filter(x => x && Number(x.min) > 0)
+        .map(x => ({
+          date: typeof x.date === 'string' ? x.date : now(),
+          cat: [0, 1, 2, 3].includes(Number(x.cat)) ? Number(x.cat) : 0,
+          min: Number(x.min) || 0,
+          taskId: x.taskId ? String(x.taskId) : null
+        }))
+    : [];
+
+  const logList = Array.isArray(raw.log)
+    ? raw.log.slice(0, 100).map(l => ({
+        text: String(l?.text || ''),
+        time: typeof l?.time === 'string' ? l.time : new Date().toISOString()
+      }))
+    : [];
+
+  const migrated = {
+    version: SCHEMA_VERSION,
+    name: String(raw.name || '').slice(0, 40),
+    autoSeedDaily: raw.autoSeedDaily === undefined ? true : Boolean(raw.autoSeedDaily),
+    goals,
+    tasks,
+    sessions,
+    log: logList
+  };
+
+  if (ver < SCHEMA_VERSION) {
+    migrated.log.unshift({ text: `Nâng cấp dữ liệu v${ver} → v${SCHEMA_VERSION}`, time: new Date().toISOString() });
+    migrated.log = migrated.log.slice(0, 100);
+  }
+  return migrated;
+}
+
+function loadState() {
+  try {
+    const rawStr = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!rawStr) return seed();
+    return migrateState(JSON.parse(rawStr));
+  } catch (e) {
+    return seed();
+  }
+}
+
+function loadTimer() {
+  try {
+    const rawStr = localStorage.getItem(TIMER_KEY) || localStorage.getItem(LEGACY_TIMER_KEY);
+    if (!rawStr) return { timerId: '', started: 0, elapsed: 0 };
+    const t = JSON.parse(rawStr);
+    return {
+      timerId: typeof t?.timerId === 'string' ? t.timerId : '',
+      started: Math.max(0, Number(t?.started) || 0),
+      elapsed: Math.max(0, Number(t?.elapsed) || 0)
+    };
+  } catch (e) {
+    return { timerId: '', started: 0, elapsed: 0 };
+  }
+}
+
+let s = loadState();
+let timerState = loadTimer();
+let view = 'overview';
+let taskFilter = 'all';
+let editingId = null;
+let chartMode = 'stacked';
+
+function save() {
+  s.version = SCHEMA_VERSION;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+  } catch (e) {
+    alert('Không lưu được dữ liệu. Hãy xuất bản sao lưu JSON.');
+  }
+}
+
+function saveTimer() {
+  try {
+    localStorage.setItem(TIMER_KEY, JSON.stringify(timerState));
+  } catch (e) {}
+}
+
+function log(text) {
+  s.log.unshift({ text, time: new Date().toISOString() });
+  s.log = s.log.slice(0, 100);
+}
+
+function ensureDailyDefaultTasks(force = false) {
+  const todayStr = now();
+  const hasAnyForToday = s.tasks.some(t => t.date === todayStr);
+  if (hasAnyForToday && !force) return false;
+  const suffix = hasAnyForToday ? '_' + Date.now().toString(36) : '';
+  const created = makeDefaultTasksForDate(todayStr, suffix);
+  s.tasks.push(...created);
+  log((force ? 'Tạo lại' : 'Tự động tạo') + ' 4 task mặc định cho ' + fmt(todayStr));
+  save();
+  return true;
+}
+
+if (s.autoSeedDaily) {
+  ensureDailyDefaultTasks(false);
+} else {
+  save();
+}
+
+const done = () => s.tasks.filter(t => t.done);
+const count = d => done().filter(t => t.completed === d).length;
+
+function minutesByDateAndCat(date, catIndex) {
+  return s.sessions
+    .filter(x => x.date === date && x.cat === catIndex)
+    .reduce((a, x) => a + (+x.min || 0), 0);
+}
+
+const tabs = [
+  ['overview', '⌂', 'Overview'],
+  ['plan', '▤', 'My Task'],
+  ['analytics', '▥', 'Analytics'],
+  ['goalview', '◎', 'Goals'],
+  ['settings', '⚙', 'Settings']
+];
+$('nav').innerHTML = tabs.map(([id, icon, label]) => `<button data-view="${id}"><i>${icon}</i>${label}</button>`).join('');
+
+function show(id) {
+  view = id;
+  document.querySelectorAll('.view').forEach(e => e.classList.toggle('active', e.id === id));
+  document.querySelectorAll('[data-view]').forEach(e => e.classList.toggle('active', e.dataset.view === id));
+  render();
+}
+
+function streak() {
+  let n = 0, d = count(now()) ? now() : shift(now(), -1);
+  while (count(d) && n < 10000) { n++; d = shift(d, -1); }
+  return n;
+}
+
+function smoothPath(points) {
+  if (!points.length) return '';
+  if (points.length === 1) return `M${points[0][0]} ${points[0][1]}`;
+  let d = `M${points[0][0]} ${points[0][1]}`;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i === 0 ? i : i - 1];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+    const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+    const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+    const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+}
+
+function chart() {
+  const k = +$('period').value;
+  const dates = Array.from({ length: k }, (_, i) => shift(now(), i - k + 1));
+  const vals = dates.map(d => cats.map((_, i) => minutesByDateAndCat(d, i) / 60));
+  const tot = vals.map(a => a.reduce((x, y) => x + y, 0));
+  const avg = tot.reduce((a, b) => a + b, 0) / Math.max(1, k);
+  const peak = Math.max(...tot, 0);
+  $('chartKpi').textContent = `TB ${avg.toFixed(1)}h · Max ${peak.toFixed(1)}h`;
+
+  const rawMax = Math.max(...tot, 8);
+  const tickStep = rawMax <= 10 ? 1 : 2;
+  const max = Math.ceil(rawMax / tickStep) * tickStep;
+  const L = 34, R = 414, T = 14, B = 166, plotW = R - L;
+  const colSlot = plotW / k;
+  const cxOf = i => L + (i + 0.5) * colSlot;
+  const y = v => B - Math.min(v, max) / max * (B - T);
+  const bw = Math.min(34, Math.max(6, colSlot * 0.68));
+
+  const ticks = [];
+  for (let v = 0; v <= max + 1e-9; v += tickStep) {
+    ticks.push(+v.toFixed(1));
+  }
+  const gridLines = ticks.map(val => {
+    const yy = y(val);
+    const lbl = `${val}h`;
+    const isMajor = val === 0 || val === 4 || val === 8 || val === max;
+    return `<path d="M${L} ${yy}H${R}" stroke="${isMajor ? '#453a5c' : '#2d263b'}" stroke-width="${isMajor ? '.9' : '.6'}" stroke-dasharray="${val === 0 ? '' : '2 2'}"/><text x="${L - 5}" y="${yy + 3}" text-anchor="end" fill="${isMajor ? '#d8cfe8' : '#9c92b0'}">${lbl}</text>`;
+  }).join('');
+
+  const stepLbl = k === 7 ? 1 : (k === 14 ? 2 : 5);
+  const labels = dates.map((d, i) => {
+    const showLbl = i === 0 || i === k - 1 || i % stepLbl === 0;
+    if (!showLbl) return '';
+    const isToday = d === now();
+    const cx = cxOf(i);
+    return `<line x1="${cx}" y1="${B}" x2="${cx}" y2="${B + 4}" stroke="#665785" stroke-width=".9"/><text x="${cx}" y="184" text-anchor="middle" fill="${isToday ? '#f5efff' : '#c5bbd6'}" font-weight="${isToday ? '700' : '400'}">${fmt(d)}</text>`;
+  }).join('');
+
+  let body = '';
+  if (chartMode === 'area') {
+    const pts = tot.map((v, i) => [+cxOf(i).toFixed(1), +y(v).toFixed(1)]);
+    const lineD = smoothPath(pts);
+    const areaD = `${lineD} L${pts[pts.length - 1][0]} ${B} L${pts[0][0]} ${B} Z`;
+    const dots = pts.map((p, i) => {
+      const v = tot[i];
+      const showVal = v > 0 && (k <= 14 || i === k - 1 || v === peak);
+      return `<circle cx="${p[0]}" cy="${p[1]}" r="${dates[i] === now() ? 3.8 : 2.5}" fill="${v > 0 ? '#d8b8ff' : '#4a3f63'}"><title>${dates[i]}: ${v.toFixed(2)}h</title></circle>` +
+        (showVal ? `<text x="${p[0]}" y="${Math.max(10, p[1] - 6)}" text-anchor="middle" fill="#f1d8ff" font-size="9">${v.toFixed(1)}h</text>` : '');
+    }).join('');
+    body = `
+      <defs>
+        <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#a56bff" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#a56bff" stop-opacity=".03"/>
+        </linearGradient>
+      </defs>
+      <path d="${areaD}" fill="url(#areaGrad)"/>
+      <path d="${lineD}" fill="none" stroke="#c597ff" stroke-width="2.4" stroke-linecap="round"/>
+      ${dots}
+    `;
+  } else {
+    body = vals.map((a, i) => {
+      const cx = cxOf(i);
+      const x0 = cx - bw / 2;
+      const totalH = tot[i];
+      if (totalH <= 0) {
+        return `<rect x="${x0}" y="${B - 3}" width="${bw}" height="3" rx="1.5" fill="#2a2438"><title>${dates[i]}: 0h</title></rect>`;
+      }
+      let acc = 0;
+      const segs = a.map((v, c) => {
+        if (v <= 0) return '';
+        const yTop = y(acc + v);
+        const yBot = y(acc);
+        const h = Math.max(2, yBot - yTop);
+        acc += v;
+        const isTop = Math.abs(acc - totalH) < 1e-6;
+        const radius = isTop ? 'rx="3.5"' : '';
+        return `<rect x="${x0}" y="${yTop}" width="${bw}" height="${h}" ${radius} fill="${colors[c]}"><title>${dates[i]} · ${cats[c]}: ${v.toFixed(2)}h</title></rect>`;
+      }).join('');
+      const showTop = k <= 14 || i === k - 1 || totalH === peak;
+      const topLabel = showTop ? `<text x="${cx}" y="${Math.max(10, y(totalH) - 4)}" text-anchor="middle" fill="#f1d8ff" font-size="9">${totalH.toFixed(1)}h</text>` : '';
+      return segs + topLabel;
+    }).join('');
+  }
+
+  const targetLine = max >= 5 ? `<path d="M${L} ${y(5)}H${R}" stroke="#ba86ff" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>` : '';
+  $('chart').innerHTML = `<svg viewBox="0 0 420 192" preserveAspectRatio="none" role="img" aria-label="Giờ học theo ngày"><g fill="#b8afc9" font-size="9.5">${gridLines}${targetLine}${body}${labels}</g></svg>`;
+  $('legend').innerHTML = chartMode === 'area'
+    ? '<span><i style="background:#a56bff"></i>Đường cong tổng giờ (mượt)</span>' + (max >= 5 ? '<span>┄ Mốc 5h</span>' : '')
+    : cats.map((c, i) => `<span><i style="background:${colors[i]}"></i>${c}</span>`).join('') + (max >= 5 ? '<span>┄ 5h</span>' : '');
+}
+
+function renderStreakBar() {
+  const d = new Date();
+  const monday = shift(now(), -((d.getDay() + 6) % 7));
+  const labels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+  let activeDays = 0;
+  const cells = labels.map((lbl, i) => {
+    const date = shift(monday, i);
+    const totalMin = cats.reduce((acc, _, c) => acc + minutesByDateAndCat(date, c), 0);
+    const doneTasks = count(date);
+    const studied = totalMin > 0 || doneTasks > 0;
+    const isFuture = date > now();
+    const isToday = date === now();
+    if (!isFuture && studied) activeDays++;
+    const cls = isFuture ? 'future' : (studied ? 'active' : 'empty');
+    const txt = isFuture ? '' : (studied ? (totalMin >= 60 ? (totalMin / 60).toFixed(0) + 'h' : '✓') : '');
+    const title = `${date} (${lbl}): ${totalMin.toFixed(1)} phút · ${doneTasks} việc xong`;
+    return `<div class="streak-day" title="${esc(title)}"><span>${lbl}</span><div class="streak-dot ${cls}${isToday ? ' today' : ''}">${txt}</div></div>`;
+  }).join('');
+  $('streakBar').innerHTML = `<div class="streak-bar">${cells}</div>`;
+  $('streakMeta').textContent = `Tuần này: ${activeDays}/7 ngày có học`;
+}
+
+function heat() {
+  const d = new Date(), m = shift(now(), -((d.getDay() + 6) % 7));
+  let h = '<div class="heat"><span></span>' + ['T2','T3','T4','T5','T6','T7','CN'].map(x => `<span>${x}</span>`).join('');
+  for (let w = 3; w >= 0; w--) {
+    const a = shift(m, -7 * w);
+    h += `<span>${fmt(a)}</span>`;
+    for (let i = 0; i < 7; i++) {
+      const date = shift(a, i), n = count(date);
+      h += `<div class="cell" title="${date}: ${n} việc" style="background:${date > now() ? '#171520' : ['#292039','#503476','#7549a9','#a56bff','#d8b8ff'][Math.min(n, 4)]}"></div>`;
+    }
+  }
+  $('heat').innerHTML = h + '</div>';
+}
+
+function taskHTML(t) {
+  return `<div class="task ${t.done ? 'done' : ''}">
+    <input type="checkbox" data-toggle="${esc(t.id)}" ${t.done ? 'checked' : ''}>
+    <span>${esc(t.title)}<br><small>${esc(cats[t.cat])} · ${esc(t.date)} · ${(+t.actual || 0).toFixed(1)} phút đã học / ${t.min} dự kiến</small></span>
+    <div class="actions">
+      <button type="button" class="ghost" data-log="${esc(t.id)}" title="Ghi nhanh phút học">+ Log</button>
+      <button type="button" data-edit="${esc(t.id)}" title="Sửa">✎</button>
+      <button type="button" data-del="${esc(t.id)}" title="Xóa">×</button>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const d = done();
+  const today = s.tasks.filter(t => t.date === now());
+  const n = today.filter(t => t.done).length;
+  const xp = d.length * 20;
+
+  let mins7d = 0;
+  for (let i = 0; i < 7; i++) {
+    const dt = shift(now(), -i);
+    for (let c = 0; c < cats.length; c++) mins7d += minutesByDateAndCat(dt, c);
+  }
+
+  $('date').textContent = fmt(now());
+  $('title').textContent = '↗ ' + (s.name || 'Growth OS') + ' 👋';
+  $('metrics').innerHTML = [
+    ['XP', xp, '#b17aff'],
+    ['Level', Math.floor(xp / 200) + 1, '#e6b14d'],
+    ['Chuỗi', streak() + 'n', '#f4788c'],
+    ['Hôm nay', n + '/' + today.length, '#56d6b0'],
+    ['Giờ 7D', (mins7d / 60).toFixed(1), '#897aff']
+  ].map(([l, v, c]) => `<div class="metric" style="--c:${c}"><b>${v}</b><small>${l}</small></div>`).join('');
+
+  chart();
+  const scores = cats.map((_, i) => {
+    const catMin = s.sessions.filter(x => x.cat === i).reduce((a, x) => a + (+x.min || 0), 0);
+    const catPlanned = s.tasks.filter(t => t.cat === i).reduce((a, t) => a + (+t.min || 0), 0);
+    const targetMin = Math.max(60, catPlanned);
+    return Math.min(100, Math.round(catMin / targetMin * 100));
+  });
+  renderStreakBar();
+  heat();
+
+  $('goals').innerHTML = scores.map((v, i) => `<div class="goal"><div class="ring" style="background:conic-gradient(${colors[i]} ${v}%,#302a40 0)"><b>${v}%</b></div>${cats[i]}</div>`).join('');
+  $('count').textContent = n + '/' + today.length;
+  $('todaySummary').textContent = today.filter(t => !t.done).slice(0, 2).map(t => t.title).join(' · ') || 'Không còn việc cần làm';
+
+  $('logs').innerHTML = s.log.map(l => {
+    const dt = new Date(l.time);
+    const timeStr = isNaN(dt) ? esc(l.time) : dt.toLocaleString('vi-VN');
+    return `<div class="stat">${esc(l.text)} <small>· ${timeStr}</small></div>`;
+  }).join('') || '<p class="muted">Chưa có hoạt động nào.</p>';
+
+  const filteredTasks = s.tasks.filter(t => {
+    if (taskFilter === 'today') return t.date === now();
+    if (taskFilter === 'open') return !t.done;
+    return true;
+  }).sort((a, b) => b.date.localeCompare(a.date));
+
+  $('tasks').innerHTML = filteredTasks.map(taskHTML).join('') || '<p class="muted">Chưa có nhiệm vụ phù hợp.</p>';
+  document.querySelectorAll('[data-filter]').forEach(btn => btn.classList.toggle('active', btn.dataset.filter === taskFilter));
+
+  $('stats').innerHTML = cats.map((c, i) => {
+    const totalCatMin = s.sessions.filter(x => x.cat === i).reduce((a, x) => a + (+x.min || 0), 0);
+    return `<div class="stat" style="border-left:4px solid ${colors[i]}">${c} · ${(totalCatMin / 60).toFixed(1)} giờ</div>`;
+  }).join('');
+
+  $('goalEdit').innerHTML = cats.map((c, i) => {
+    const catMin = s.sessions.filter(x => x.cat === i).reduce((a, x) => a + (+x.min || 0), 0);
+    const catPlanned = s.tasks.filter(t => t.cat === i).reduce((a, t) => a + (+t.min || 0), 0);
+    const targetMin = Math.max(60, catPlanned);
+    return `<div class="stat"><label>${c} <small>· Đã học ${catMin.toFixed(1)} / ${targetMin} phút dự kiến (${scores[i]}%)</small><input type="number" min="1" max="10000" data-goal="${i}" value="${s.goals[i]}"></label></div>`;
+  }).join('');
+  if (document.activeElement !== $('name')) $('name').value = s.name;
+  $('autoSeedDaily').checked = Boolean(s.autoSeedDaily);
+  $('storageMeta').textContent = `Schema v${s.version} · ${s.tasks.length} task · ${s.sessions.length} phiên học`;
+  refreshTimer();
+}
+
+function refreshTimer() {
+  const list = s.tasks.filter(t => !t.done);
+  if (!timerState.started && !timerState.elapsed && !list.some(t => t.id === timerState.timerId)) {
+    timerState.timerId = '';
+    saveTimer();
+  }
+  $('taskSelect').innerHTML = '<option value="">Chọn task ▾</option>' + list.map(t => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('');
+  $('taskSelect').value = timerState.timerId;
+  $('taskSelect').disabled = !!timerState.started || timerState.elapsed > 0;
+  tick();
+}
+
+function tick() {
+  const isRunning = !!timerState.started;
+  const isPaused = !isRunning && timerState.elapsed > 0;
+  const sec = timerState.elapsed + (isRunning ? Math.floor((Date.now() - timerState.started) / 1000) : 0);
+  const str = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+
+  $('clock').textContent = str;
+  $('badgeTime').textContent = str;
+  $('timerBadge').classList.toggle('hidden', !isRunning && !isPaused);
+  $('timerBadge').classList.toggle('paused', isPaused);
+  $('arc').style.strokeDashoffset = 270.18 * (1 - (sec % 3600) / 3600);
+
+  $('start').textContent = isPaused ? '▶ Resume' : '▶ Start';
+  $('start').disabled = isRunning || !timerState.timerId;
+  $('pause').disabled = !isRunning;
+  $('stop').disabled = !isRunning && !isPaused;
+}
+
+$('timerBadge').onclick = () => show('plan');
+
+$('taskSelect').onchange = e => {
+  timerState.timerId = e.target.value;
+  timerState.elapsed = 0;
+  saveTimer();
+  tick();
+};
+
+$('start').onclick = () => {
+  if (timerState.timerId && !timerState.started) {
+    timerState.started = Date.now();
+    saveTimer();
+    refreshTimer();
+  }
+};
+
+$('pause').onclick = () => {
+  if (!timerState.started) return;
+  timerState.elapsed += Math.floor((Date.now() - timerState.started) / 1000);
+  timerState.started = 0;
+  saveTimer();
+  refreshTimer();
+};
+
+$('stop').onclick = () => {
+  if (!timerState.started && timerState.elapsed === 0) return;
+  if (timerState.started) {
+    timerState.elapsed += Math.floor((Date.now() - timerState.started) / 1000);
+    timerState.started = 0;
+  }
+  const mins = timerState.elapsed / 60;
+  const t = s.tasks.find(x => x.id === timerState.timerId);
+  if (t && mins > 0) {
+    t.actual = (+t.actual || 0) + mins;
+    s.sessions.push({ date: now(), cat: t.cat, min: mins, taskId: t.id });
+    log('Đã học: ' + t.title + ' · ' + mins.toFixed(1) + ' phút');
+    save();
+  }
+  timerState.elapsed = 0;
+  saveTimer();
+  render();
+};
+setInterval(tick, 1000);
+
+function openTask(task = null) {
+  $('form').reset();
+  if (task) {
+    editingId = task.id;
+    $('modalTitle').textContent = 'Sửa nhiệm vụ';
+    $('taskName').value = task.title;
+    $('cat').value = task.cat;
+    $('taskDate').value = task.date;
+    $('minutes').value = task.min;
+  } else {
+    editingId = null;
+    $('modalTitle').textContent = 'Thêm nhiệm vụ';
+    $('taskDate').value = now();
+  }
+  $('modal').showModal();
+}
+
+$('cat').innerHTML = cats.map((c, i) => `<option value="${i}">${c}</option>`).join('');
+$('addTop').onclick = $('addPlan').onclick = () => openTask();
+$('cancel').onclick = () => $('modal').close();
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const title = $('taskName').value.trim();
+  if (!title) return;
+  if (editingId) {
+    const t = s.tasks.find(x => x.id === editingId);
+    if (t) {
+      t.title = title;
+      t.cat = +$('cat').value;
+      t.date = $('taskDate').value;
+      t.min = +$('minutes').value;
+      log('Cập nhật: ' + title);
+    }
+  } else {
+    s.tasks.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+      title,
+      cat: +$('cat').value,
+      date: $('taskDate').value,
+      min: +$('minutes').value,
+      actual: 0,
+      done: false,
+      completed: null
+    });
+    log('Thêm: ' + title);
+  }
+  save();
+  $('modal').close();
+  render();
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-view]');
+  if (b) show(b.dataset.view);
+
+  const f = e.target.closest('[data-filter]');
+  if (f) { taskFilter = f.dataset.filter; render(); }
+
+  const m = e.target.closest('#chartMode [data-mode]');
+  if (m) {
+    chartMode = m.dataset.mode;
+    document.querySelectorAll('#chartMode [data-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === chartMode));
+    chart();
+  }
+
+  const qlog = e.target.closest('[data-log]');
+  if (qlog) {
+    const t = s.tasks.find(x => x.id === qlog.dataset.log);
+    if (!t) return;
+    const v = prompt(`Ghi nhanh số phút học cho "${t.title}":`, String(t.min));
+    if (v === null || v.trim() === '') return;
+    const mins = +v;
+    if (!Number.isFinite(mins) || mins <= 0 || mins > 1440) {
+      alert('Số phút phải từ 1 đến 1440.');
+      return;
+    }
+    t.actual = (+t.actual || 0) + mins;
+    s.sessions.push({ date: now(), cat: t.cat, min: mins, taskId: t.id });
+    log(`Quick Log: ${t.title} · +${mins} phút`);
+    save();
+    render();
+  }
+
+  const edit = e.target.closest('[data-edit]');
+  if (edit) {
+    const t = s.tasks.find(x => x.id === edit.dataset.edit);
+    if (t) openTask(t);
+  }
+
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    const id = del.dataset.del;
+    if ((timerState.started || timerState.elapsed > 0) && id === timerState.timerId) {
+      alert('Dừng đồng hồ trước khi xóa nhiệm vụ đang học.');
+      return;
+    }
+    if (confirm('Xóa nhiệm vụ này?')) {
+      s.tasks = s.tasks.filter(t => t.id !== id);
+      save();
+      render();
+    }
+  }
+});
+
+document.addEventListener('change', e => {
+  if (e.target.dataset.toggle) {
+    const t = s.tasks.find(x => x.id === e.target.dataset.toggle);
+    if (!t) return;
+    if ((timerState.started || timerState.elapsed > 0) && timerState.timerId === t.id) $('stop').click();
+    if (!t.done && (!t.actual || t.actual === 0)) {
+      const v = prompt('Số phút học thực tế:', String(t.min));
+      if (v === null || v.trim() === '' || !Number.isFinite(+v) || +v < 0 || +v > 1440) {
+        render();
+        return;
+      }
+      const mins = +v;
+      t.actual = mins;
+      if (mins > 0) {
+        s.sessions.push({ date: now(), cat: t.cat, min: mins, taskId: t.id });
+      }
+    }
+    t.done = !t.done;
+    t.completed = t.done ? now() : null;
+    log((t.done ? 'Hoàn thành: ' : 'Mở lại: ') + t.title);
+    save();
+    render();
+  }
+  if (e.target.dataset.goal !== undefined) {
+    const v = +e.target.value;
+    if (v >= 1 && v <= 10000) {
+      s.goals[+e.target.dataset.goal] = v;
+      save();
+      render();
+    }
+  }
+});
+
+$('period').onchange = chart;
+$('tasksOpen').onclick = () => show('plan');
+
+$('saveName').onclick = () => {
+  s.name = $('name').value.trim().slice(0, 40);
+  s.autoSeedDaily = $('autoSeedDaily').checked;
+  save();
+  render();
+};
+
+$('ensureToday').onclick = () => {
+  ensureDailyDefaultTasks(true);
+  render();
+  alert('Đã thêm 4 task mặc định cho hôm nay.');
+};
+
+$('backup').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(s, null, 2)], { type: 'application/json' }));
+  a.download = `growth-os-v${SCHEMA_VERSION}-${now()}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+
+$('import').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!Array.isArray(data.tasks) || !Array.isArray(data.goals)) throw new Error();
+    if (!confirm('Nhập file này sẽ ghi đè toàn bộ dữ liệu hiện tại. Bạn có chắc muốn tiếp tục?')) {
+      e.target.value = '';
+      return;
+    }
+    s = migrateState(data);
+    save();
+    render();
+    alert('Đã nhập dữ liệu thành công!');
+  } catch {
+    alert('File JSON không hợp lệ.');
+  }
+  e.target.value = '';
+};
+
+$('resetData').onclick = () => {
+  if (confirm('Bạn có chắc muốn xóa toàn bộ dữ liệu và đặt lại về mặc định?')) {
+    timerState = { timerId: '', started: 0, elapsed: 0 };
+    saveTimer();
+    s = seed();
+    save();
+    render();
+  }
+};
+
+show('overview');
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
